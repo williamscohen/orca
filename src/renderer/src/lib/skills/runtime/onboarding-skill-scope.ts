@@ -6,6 +6,8 @@ import type { BundledSkillTarget } from './bundled-skill-target'
 type OnboardingSkillScope = {
   agent: TuiAgent | undefined
   target: BundledSkillTarget | null
+  /** The chat agent has no Orca install provider; the checklist must not offer an install. */
+  installUnavailable: boolean
 }
 
 /** Scope readiness to the default agent so a skill only another agent reads is not Done. Chat
@@ -22,11 +24,17 @@ export function resolveOnboardingSkillScope(input: {
   if (chat) {
     return {
       agent: selectedAgent,
-      target: waitingForChatCatalog || !provider ? null : { kind: 'local', agent: provider }
+      target: waitingForChatCatalog || !provider ? null : { kind: 'local', agent: provider },
+      // Why: only a chosen agent that settles without a provider is really unavailable.
+      installUnavailable: Boolean(selectedAgent) && !waitingForChatCatalog && !provider
     }
   }
   if (provider && projectTarget?.kind === 'local') {
-    return { agent: selectedAgent, target: { kind: 'local', includeAgent: provider } }
+    return {
+      agent: selectedAgent,
+      target: { kind: 'local', includeAgent: provider },
+      installUnavailable: false
+    }
   }
-  return { agent: undefined, target: projectTarget }
+  return { agent: undefined, target: projectTarget, installUnavailable: false }
 }

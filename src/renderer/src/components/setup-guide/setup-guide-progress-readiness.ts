@@ -21,6 +21,8 @@ export type SetupGuideProgressReadinessInput = {
   setupScriptProbeReady: boolean
   computerUseSkillInstalled: boolean
   computerUsePermissionStatusChecked: boolean
+  /** A chat agent may gain an install provider once the host catalog settles. */
+  waitingForChatCatalog: boolean
 }
 
 export const INITIAL_SETUP_SCRIPT_PROBE_STATE: SetupScriptProbeState = {
@@ -88,6 +90,7 @@ export function getSetupGuideProgressReady(input: SetupGuideProgressReadinessInp
     !input.browserUseSkillDiscoveryLoading &&
     !input.computerUseSkillDiscoveryLoading &&
     !input.orchestrationSkillDiscoveryLoading &&
+    !input.waitingForChatCatalog &&
     input.setupScriptProbeReady &&
     (!input.computerUseSkillInstalled || input.computerUsePermissionStatusChecked)
   )

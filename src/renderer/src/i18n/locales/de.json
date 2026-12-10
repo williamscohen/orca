@@ -17494,6 +17494,7 @@
             "c605f51f2b": "Funktionen eingerichtet",
             "1aa657d8f4": "Die Einrichtung einiger Funktionen erfordert Aufmerksamkeit",
             "installSkills": "Skills installieren",
+            "skillsUnavailable": "Orca kann für diesen Agenten keine Skills installieren. Richte sie im Agenten ein.",
             "settingUp": "Funktionen werden eingerichtet…",
             "disableRow": "{{title}} deaktivieren",
             "enableRow": "{{title}} aktivieren"
@@ -17686,6 +17687,7 @@
                   "9b33e7fb13": "Installation wird geprüft",
                   "6d2b0a84e1": "In dieser Version nicht verfügbar",
                   "notInstalled": "Nicht installiert",
+                  "unavailable": "Nicht verfügbar",
                   "needsMacAccess": "macOS-Zugriff erforderlich",
                   "requiresOrcaDesktop": "Orca Desktop erforderlich"
                 }

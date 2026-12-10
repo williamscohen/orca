@@ -16589,6 +16589,7 @@
             "c605f51f2b": "能力设置就绪",
             "1aa657d8f4": "一些能力设置需要注意",
             "installSkills": "安装技能",
+            "skillsUnavailable": "Orca 无法为此智能体安装技能。请在智能体中设置技能。",
             "settingUp": "正在设置能力…",
             "disableRow": "禁用 {{title}}",
             "enableRow": "启用 {{title}}"
@@ -16782,6 +16783,7 @@
                   "6d2b0a84e1": "此版本不可用",
                   "needsMacAccess": "需要 macOS 访问权限",
                   "notInstalled": "未安装",
+                  "unavailable": "不可用",
                   "requiresOrcaDesktop": "需要 Orca 桌面应用"
                 }
               }

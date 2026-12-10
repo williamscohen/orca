@@ -118,10 +118,11 @@ function BrowserSkillInstallForRuntime({
     runtime: OnboardingFeatureSetupRuntimeContext
   } | null>(null)
   const legacyWsl = activeRuntime.agentRuntime?.runtime === 'wsl'
+  const skillsUnavailable = activeRuntime.installUnavailable
   const skillInstall = useBundledSkillInstall({ target: activeRuntime.bundledSkillTarget })
   const installSkills = skillInstall.install
   const installAction = useBundledSkillInstallAction([ORCA_CLI_SKILL_NAME], {
-    enabled: !legacyWsl,
+    enabled: !legacyWsl && !skillsUnavailable,
     target: activeRuntime.bundledSkillTarget,
     refreshKey: skillInstall.state.kind
   })
@@ -203,6 +204,16 @@ function BrowserSkillInstallForRuntime({
         runtimeContext={wslSetup.runtime}
         selection={BROWSER_ONLY_FEATURE_SETUP}
       />
+    )
+  }
+  if (!legacyWsl && skillsUnavailable) {
+    return (
+      <p className="text-xs text-muted-foreground">
+        {t(
+          'auto.components.feature.wall.AgentCapabilitiesSetupAction.skillsUnavailable',
+          'Orca can’t install skills for this agent. Set them up in the agent.'
+        )}
+      </p>
     )
   }
   if (

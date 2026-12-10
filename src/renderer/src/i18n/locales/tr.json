@@ -17503,6 +17503,7 @@
             "c605f51f2b": "Yetenek kurulumu hazır",
             "1aa657d8f4": "Bazı yetenek kurulumları dikkat gerektiriyor",
             "installSkills": "Becerileri yükle",
+            "skillsUnavailable": "Orca bu ajan için beceri yükleyemiyor. Bunları ajan içinde ayarlayın.",
             "settingUp": "Yetenekler ayarlanıyor…",
             "disableRow": "{{title}} özelliğini devre dışı bırak",
             "enableRow": "{{title}} özelliğini etkinleştir"
@@ -17695,6 +17696,7 @@
                   "9b33e7fb13": "Kurulum kontrol ediliyor",
                   "6d2b0a84e1": "Bu derlemede kullanılamıyor",
                   "notInstalled": "Yüklü değil",
+                  "unavailable": "Kullanılamıyor",
                   "needsMacAccess": "macOS erişimi gerekiyor",
                   "requiresOrcaDesktop": "Orca Desktop gerekiyor"
                 }

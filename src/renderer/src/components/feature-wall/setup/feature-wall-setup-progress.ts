@@ -20,6 +20,8 @@ export type FeatureWallSetupProgressInput = {
   computerUsePermissionsReady: boolean
   computerUseUnavailable?: boolean
   orchestrationSkillInstalled: boolean
+  /** Orca has no install provider for the selected chat agent, so nothing here is actionable. */
+  skillsUnavailable?: boolean
   gitRepoCount: number
   worktreesByRepo: Record<string, Worktree[]>
   hasSetupScript: boolean
@@ -52,9 +54,14 @@ export type AgentCapabilitiesState = {
   computerUseReady: boolean
   computerUseUnavailable: boolean
   orchestrationSkillInstalled: boolean
+  skillsUnavailable?: boolean
 }
 
 export function isAgentCapabilitiesDone(state: AgentCapabilitiesState): boolean {
+  // Why: with no provider for the default chat agent, the step can never install; treat it as skipped.
+  if (state.skillsUnavailable) {
+    return true
+  }
   return (
     (state.browserUseBlocked || state.browserUseSkillInstalled) &&
     (state.computerUseBlocked ||

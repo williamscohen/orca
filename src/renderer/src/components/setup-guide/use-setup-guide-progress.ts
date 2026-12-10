@@ -229,6 +229,7 @@ export function useSetupGuideProgress(
     browserUseSkillDiscoveryLoading: !browserUseBlocked && detectedBrowserUseSkillLoading,
     computerUseSkillDiscoveryLoading: !computerUseBlocked && computerUseSkillLoading,
     orchestrationSkillDiscoveryLoading: detectedOrchestrationSkillLoading,
+    waitingForChatCatalog: activeSkillRuntime.waitingForChatCatalog,
     setupScriptProbeReady: currentSetupScriptProbe.ready,
     computerUseSkillInstalled: !computerUseBlocked && computerUseSkillInstalled,
     computerUsePermissionStatusChecked:
@@ -254,6 +255,7 @@ export function useSetupGuideProgress(
         orchestrationSkillInstalled: shouldRefreshCoreState
           ? detectedOrchestrationSkillInstalled
           : orchestrationSkillInstalled,
+        skillsUnavailable: activeSkillRuntime.installUnavailable,
         gitRepoCount,
         worktreesByRepo,
         hasSetupScript: currentSetupScriptProbe.hasSetupScript
@@ -275,6 +277,7 @@ export function useSetupGuideProgress(
       hasConnectedTaskSource,
       currentSetupScriptProbe.hasSetupScript,
       orchestrationSkillInstalled,
+      activeSkillRuntime.installUnavailable,
       settings,
       worktreesByRepo
     ]

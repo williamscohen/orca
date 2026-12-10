@@ -18399,6 +18399,7 @@
             "c605f51f2b": "Capability setup ready",
             "1aa657d8f4": "Some capability setup needs attention",
             "installSkills": "Install skills",
+            "skillsUnavailable": "Orca can’t install skills for this agent. Set them up in the agent.",
             "settingUp": "Setting up capabilities...",
             "disableRow": "Disable {{title}}",
             "enableRow": "Enable {{title}}"
@@ -18591,6 +18592,7 @@
                   "9b33e7fb13": "Checking install",
                   "6d2b0a84e1": "Unavailable in this build",
                   "notInstalled": "Not installed",
+                  "unavailable": "Unavailable",
                   "needsMacAccess": "Needs macOS access",
                   "requiresOrcaDesktop": "Requires Orca Desktop"
                 }

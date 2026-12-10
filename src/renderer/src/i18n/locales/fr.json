@@ -17378,6 +17378,7 @@
             "c605f51f2b": "Configuration des capacités prête",
             "1aa657d8f4": "Certaines configurations de capacités demandent votre attention",
             "installSkills": "Installer les skills",
+            "skillsUnavailable": "Orca ne peut pas installer de skills pour cet agent. Configurez-les dans l’agent.",
             "settingUp": "Configuration des fonctionnalités…",
             "disableRow": "Désactiver {{title}}",
             "enableRow": "Activer {{title}}"
@@ -17571,6 +17572,7 @@
                   "6d2b0a84e1": "Indisponible dans ce build",
                   "needsMacAccess": "Nécessite l'accès macOS",
                   "notInstalled": "Non installée",
+                  "unavailable": "Indisponible",
                   "requiresOrcaDesktop": "Nécessite Orca Desktop"
                 }
               }

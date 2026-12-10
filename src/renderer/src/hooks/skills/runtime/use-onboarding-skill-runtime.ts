@@ -42,7 +42,7 @@ export function useOnboardingSkillRuntime() {
       readHostStructuredAgents(LOCAL_EXECUTION_HOST_ID, undefined)
     ) === undefined
   const chat = desktopChatRequested && (chatSupported || waitingForChatCatalog)
-  const { agent, target } = useMemo(
+  const { agent, target, installUnavailable } = useMemo(
     () =>
       resolveOnboardingSkillScope({
         selectedAgent,
@@ -72,7 +72,9 @@ export function useOnboardingSkillRuntime() {
     discoveryTarget,
     discoveryRuntimeTarget: runtimeTarget,
     agent,
+    installUnavailable,
+    waitingForChatCatalog,
     enabled: !chat || target !== null,
-    setupKey: `${chat ? 'chat' : 'terminal'}:${target ? bundledSkillTargetKey(target) : JSON.stringify(discoveryTarget)}:${agent ?? ''}`
+    setupKey: `${chat ? 'chat' : 'terminal'}:${target ? bundledSkillTargetKey(target) : JSON.stringify(discoveryTarget)}:${agent ?? ''}:${waitingForChatCatalog ? 'waiting' : 'settled'}`
   }
 }

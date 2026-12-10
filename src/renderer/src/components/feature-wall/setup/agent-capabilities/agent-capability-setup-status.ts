@@ -14,8 +14,12 @@ import {
 } from '@/hooks/skills/discovery/useInstalledAgentSkills'
 import { useOnboardingSkillRuntime } from '@/hooks/skills/runtime/use-onboarding-skill-runtime'
 import { translate } from '@/i18n/i18n'
-import type { Translate } from '@/i18n/use-translate'
 import { isAgentCapabilitiesDone } from '../feature-wall-setup-progress'
+import {
+  getComputerUseInstallStatus,
+  getFeatureWallExcludedLinearTicketsStatus,
+  getSkillInstallStatus
+} from './agent-capability-install-status'
 import { useComputerUsePermissionStatus } from './use-computer-use-permission-status'
 
 export type AgentCapabilityInstallStatusTone =
@@ -43,6 +47,10 @@ export type AgentCapabilityReadiness = {
   computerUseUnavailable: boolean
   orchestrationSkillInstalled: boolean
   orchestrationSkillLoading: boolean
+  /** The host chat catalog has not settled yet, so availability is still unknown. */
+  skillsWaiting: boolean
+  /** Orca has no install provider for the default chat agent. */
+  skillsUnavailable: boolean
 }
 
 export type AgentCapabilitySetupStatus = {
@@ -55,6 +63,8 @@ export function useAgentCapabilitySetupStatus(
   browserUseBlocked = false
 ): AgentCapabilitySetupStatus {
   const activeSkillRuntime = useOnboardingSkillRuntime()
+  const skillsUnavailable = activeSkillRuntime.installUnavailable
+  const skillsWaiting = activeSkillRuntime.waitingForChatCatalog
   const skillOptions = {
     enabled: activeSkillRuntime.enabled,
     discoveryTarget: activeSkillRuntime.discoveryTarget,
@@ -86,7 +96,9 @@ export function useAgentCapabilitySetupStatus(
       computerUseChecking: computerUsePermissionStatus.checking,
       computerUseUnavailable: computerUsePermissionStatus.unavailableReason !== null,
       orchestrationSkillInstalled: orchestrationSkill.installed,
-      orchestrationSkillLoading: orchestrationSkill.loading
+      orchestrationSkillLoading: orchestrationSkill.loading,
+      skillsWaiting,
+      skillsUnavailable
     }),
     [
       browserUseBlocked,
@@ -99,19 +111,44 @@ export function useAgentCapabilitySetupStatus(
       computerUseSkill.installed,
       computerUseSkill.loading,
       orchestrationSkill.installed,
-      orchestrationSkill.loading
+      orchestrationSkill.loading,
+      skillsUnavailable,
+      skillsWaiting
     ]
   )
 
   const installStatus = useMemo(
     () => ({
-      browserUse: getSkillInstallStatus(browserUseSkill),
-      computerUse: getComputerUseInstallStatus(computerUseSkill, computerUsePermissionStatus),
-      orchestration: getSkillInstallStatus(orchestrationSkill),
+      browserUse: getSkillInstallStatus(
+        browserUseSkill,
+        translate,
+        skillsUnavailable,
+        skillsWaiting
+      ),
+      computerUse: getComputerUseInstallStatus(
+        computerUseSkill,
+        computerUsePermissionStatus,
+        translate,
+        skillsUnavailable,
+        skillsWaiting
+      ),
+      orchestration: getSkillInstallStatus(
+        orchestrationSkill,
+        translate,
+        skillsUnavailable,
+        skillsWaiting
+      ),
       // Retain the selection field without offering Linear installation in the generic feature wall.
       linearTickets: getFeatureWallExcludedLinearTicketsStatus()
     }),
-    [browserUseSkill, computerUsePermissionStatus, computerUseSkill, orchestrationSkill]
+    [
+      browserUseSkill,
+      computerUsePermissionStatus,
+      computerUseSkill,
+      orchestrationSkill,
+      skillsUnavailable,
+      skillsWaiting
+    ]
   )
 
   return { readiness, installStatus }
@@ -120,6 +157,15 @@ export function useAgentCapabilitySetupStatus(
 export function getDefaultAgentCapabilitySetupSelection(
   readiness: AgentCapabilityReadiness
 ): OnboardingFeatureSetupSelection {
+  // Why: nothing can be installed for this agent, so don't preselect a no-op run.
+  if (readiness.skillsUnavailable) {
+    return {
+      browserUse: false,
+      computerUse: false,
+      orchestration: false,
+      linearTickets: false
+    }
+  }
   return {
     browserUse: !readiness.browserUseBlocked && !readiness.browserUseSkillInstalled,
     // Keep Computer Use selected when OS permission still needs action, even if its skill is installed.
@@ -134,6 +180,7 @@ export function getDefaultAgentCapabilitySetupSelection(
 
 export function isAgentCapabilityReadinessChecking(readiness: AgentCapabilityReadiness): boolean {
   return (
+    readiness.skillsWaiting ||
     (!readiness.browserUseBlocked && readiness.browserUseSkillLoading) ||
     (!readiness.computerUseBlocked &&
       (readiness.computerUseSkillLoading ||
@@ -155,117 +202,5 @@ export function getAgentCapabilityStatusClassName(tone: AgentCapabilityInstallSt
     case 'pending':
     case 'unavailable':
       return 'text-muted-foreground'
-  }
-}
-
-function getSkillInstallStatus(
-  skill: {
-    installed: boolean
-    loading: boolean
-    error: string | null
-  },
-  t: Translate = translate
-): AgentCapabilityInstallStatus {
-  if (skill.loading) {
-    return {
-      label: t(
-        'auto.components.feature.wall.agent.capability.setup.status.9b33e7fb13',
-        'Checking install'
-      ),
-      tone: 'checking'
-    }
-  }
-  if (skill.error) {
-    return {
-      label: t(
-        'auto.components.feature.wall.agent.capability.setup.status.aa8e143a2f',
-        'Could not check install'
-      ),
-      tone: 'error'
-    }
-  }
-  if (skill.installed) {
-    return {
-      label: t(
-        'auto.components.feature.wall.agent.capability.setup.status.8eccfcb314',
-        'Installed'
-      ),
-      tone: 'ready',
-      installed: true
-    }
-  }
-  return {
-    label: t(
-      'auto.components.feature.wall.agent.capability.setup.status.notInstalled',
-      'Not installed'
-    ),
-    tone: 'pending'
-  }
-}
-
-function getFeatureWallExcludedLinearTicketsStatus(): AgentCapabilityInstallStatus {
-  return {
-    label: '',
-    tone: 'pending'
-  }
-}
-
-function getComputerUseInstallStatus(
-  skill: {
-    installed: boolean
-    loading: boolean
-    error: string | null
-  },
-  permissions: {
-    ready: boolean
-    checking: boolean
-    unavailableReason: string | null
-  },
-  t: Translate = translate
-): AgentCapabilityInstallStatus {
-  const skillStatus = getSkillInstallStatus(skill, t)
-  if (skillStatus.tone !== 'ready') {
-    return skillStatus
-  }
-  if (permissions.checking) {
-    return {
-      label: t(
-        'auto.components.feature.wall.agent.capability.setup.status.5c9293e51a',
-        'checking app access'
-      ),
-      tone: 'checking',
-      installed: true
-    }
-  }
-  if (permissions.unavailableReason) {
-    return {
-      label:
-        permissions.unavailableReason === 'web_client'
-          ? t(
-              'auto.components.feature.wall.agent.capability.setup.status.requiresOrcaDesktop',
-              'Requires Orca Desktop'
-            )
-          : t(
-              'auto.components.feature.wall.agent.capability.setup.status.6d2b0a84e1',
-              'Unavailable in this build'
-            ),
-      tone: 'unavailable',
-      installed: true
-    }
-  }
-  if (!permissions.ready) {
-    return {
-      label: t(
-        'auto.components.feature.wall.agent.capability.setup.status.needsMacAccess',
-        'Needs macOS access'
-      ),
-      tone: 'pending',
-      installed: true
-    }
-  }
-  return {
-    label: t('auto.components.feature.wall.agent.capability.setup.status.8eccfcb314', 'Installed'),
-    tone: 'ready',
-    installed: true
   }
 }

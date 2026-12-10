@@ -16719,6 +16719,7 @@
             "c605f51f2b": "기능 설정 준비 완료",
             "1aa657d8f4": "일부 기능 설정에 주의가 필요합니다.",
             "installSkills": "스킬 설치",
+            "skillsUnavailable": "Orca는 이 에이전트에 스킬을 설치할 수 없습니다. 에이전트에서 직접 설정하세요.",
             "settingUp": "기능 설정 중…",
             "disableRow": "{{title}} 비활성화",
             "enableRow": "{{title}} 활성화"
@@ -16912,6 +16913,7 @@
                   "6d2b0a84e1": "이 빌드에서는 사용할 수 없습니다",
                   "needsMacAccess": "macOS 접근 권한 필요",
                   "notInstalled": "설치되지 않음",
+                  "unavailable": "사용 불가",
                   "requiresOrcaDesktop": "Orca Desktop 필요"
                 }
               }

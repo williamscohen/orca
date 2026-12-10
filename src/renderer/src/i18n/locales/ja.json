@@ -16563,6 +16563,7 @@
             "c605f51f2b": "機能セットアップの準備完了",
             "1aa657d8f4": "一部の機能の設定には注意が必要です",
             "installSkills": "スキルをインストール",
+            "skillsUnavailable": "Orca はこの Agent にスキルをインストールできません。Agent 側で設定してください。",
             "settingUp": "機能を設定中…",
             "disableRow": "{{title}} を無効にする",
             "enableRow": "{{title}} を有効にする"
@@ -16756,6 +16757,7 @@
                   "6d2b0a84e1": "このビルドでは利用できません",
                   "needsMacAccess": "macOS のアクセス許可が必要",
                   "notInstalled": "未インストール",
+                  "unavailable": "利用不可",
                   "requiresOrcaDesktop": "Orca Desktop が必要"
                 }
               }

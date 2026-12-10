@@ -12,11 +12,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Check, Download, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store/index'
 import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
 import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
-import { AgentCapabilityStatusNote, AgentCapabilityStatusPill } from './AgentCapabilityStatusBadges'
+import { AgentCapabilitySetupChecklist } from './AgentCapabilitySetupChecklist'
 import {
   bundledSkillInstallNeedsAttention,
   useBundledSkillInstall,
@@ -25,7 +24,6 @@ import {
 import { BundledSkillInstallStatus } from '../../../skills/setup/BundledSkillInstallStatus'
 import { BundledSkillReplaceHint } from '../../../skills/setup/BundledSkillReplaceHint'
 import {
-  DEFAULT_ONBOARDING_FEATURE_SETUP_SELECTION,
   hasSelectedOnboardingFeatureSetup,
   onboardingFeatureSetupRunTelemetry,
   onboardingFeatureSetupSkillNames,
@@ -42,10 +40,16 @@ import {
 } from './agent-capability-setup-status'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
-import { capabilitiesSetupBusyLabel, capabilityToggleLabel } from './agent-capability-setup-copy'
-import { AGENT_CAPABILITY_SETUP_ROWS } from './agent-capability-setup-rows'
+import { capabilitiesSetupBusyLabel } from './agent-capability-setup-copy'
 import { track } from '@/diagnostics/telemetry/telemetry'
 import { useSettledInstallButtonAction } from './use-settled-install-button-action'
+
+const NO_FEATURE_SETUP_SELECTED: OnboardingFeatureSetupSelection = {
+  browserUse: false,
+  computerUse: false,
+  orchestration: false,
+  linearTickets: false
+}
 
 type AgentCapabilitiesSetupActionProps = {
   onOrchestrationSkillInstalledChange: (installed: boolean) => void
@@ -73,17 +77,20 @@ function AgentCapabilitiesSetupForRuntime(
   )
   const featureSetupDefaultsAppliedRef = useRef(false)
   const featureSetupChangedByUserRef = useRef(false)
-  const [requestedSetup, setFeatureSetup] = useState<OnboardingFeatureSetupSelection>(
-    DEFAULT_ONBOARDING_FEATURE_SETUP_SELECTION
-  )
-  const featureSetup = useMemo(
-    () => ({
+  const [requestedSetup, setFeatureSetup] =
+    useState<OnboardingFeatureSetupSelection>(NO_FEATURE_SETUP_SELECTED)
+  const skillsUnavailable = props.runtime.installUnavailable
+  const skillsWaiting = props.runtime.waitingForChatCatalog
+  const featureSetup = useMemo(() => {
+    if (skillsUnavailable) {
+      return NO_FEATURE_SETUP_SELECTED
+    }
+    return {
       ...requestedSetup,
       ...(computerUseBlocked ? { computerUse: false } : {}),
       ...(browserUseBlocked ? { browserUse: false } : {})
-    }),
-    [browserUseBlocked, computerUseBlocked, requestedSetup]
-  )
+    }
+  }, [browserUseBlocked, computerUseBlocked, requestedSetup, skillsUnavailable])
   const [setupBusyLabel, setSetupBusyLabel] = useState<string | null>(null)
   const recordFeatureInteraction = useAppStore((s) => s.recordFeatureInteraction)
   const activeRuntime = props.runtime
@@ -131,7 +138,7 @@ function AgentCapabilitiesSetupForRuntime(
     [browserUseBlocked, computerUseBlocked]
   )
   const handleStartFeatureSetup = useCallback(async (): Promise<void> => {
-    if (setupBusyLabel !== null) {
+    if (setupBusyLabel !== null || skillsUnavailable) {
       return
     }
     setSetupBusyLabel(capabilitiesSetupBusyLabel())
@@ -202,7 +209,8 @@ function AgentCapabilitiesSetupForRuntime(
     installAction,
     legacyWsl,
     recordFeatureInteraction,
-    setupBusyLabel
+    setupBusyLabel,
+    skillsUnavailable
   ])
 
   return (
@@ -230,6 +238,8 @@ function AgentCapabilitiesSetupForRuntime(
           installStatus={installStatus}
           computerUseBlocked={computerUseBlocked}
           browserUseBlocked={browserUseBlocked}
+          skillsWaiting={skillsWaiting}
+          skillsUnavailable={skillsUnavailable}
         />
       )}
     </div>
@@ -247,6 +257,8 @@ function AgentCapabilitySetupControls(props: {
   installStatus: Record<OnboardingFeatureSetupId, AgentCapabilityInstallStatus>
   computerUseBlocked: boolean
   browserUseBlocked: boolean
+  skillsWaiting: boolean
+  skillsUnavailable: boolean
 }): React.JSX.Element {
   const t = useTranslate()
   const hasSelectedFeatures = hasSelectedOnboardingFeatureSetup(props.featureSetup)
@@ -256,6 +268,8 @@ function AgentCapabilitySetupControls(props: {
     hasSelectedFeatures ? props.installAction : undefined
   )
   const showSetupAction =
+    !props.skillsUnavailable &&
+    !props.skillsWaiting &&
     installState.kind !== 'unsupported' &&
     props.installAction?.kind !== 'unsupported' &&
     !bundledSkillInstallNeedsAttention(installState) &&
@@ -273,8 +287,16 @@ function AgentCapabilitySetupControls(props: {
         installStatus={props.installStatus}
         computerUseBlocked={props.computerUseBlocked}
         browserUseBlocked={props.browserUseBlocked}
+        skillsUnavailable={props.skillsUnavailable}
       />
-      {showSetupAction && showAllReady ? (
+      {props.skillsUnavailable ? (
+        <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+          {t(
+            'auto.components.feature.wall.AgentCapabilitiesSetupAction.skillsUnavailable',
+            'Orca can’t install skills for this agent. Set them up in the agent.'
+          )}
+        </p>
+      ) : showSetupAction && showAllReady ? (
         <p className="mt-6 flex items-center gap-1.5 text-sm text-muted-foreground">
           <Check className="size-4" />
           {t('auto.components.skills.skillPlanOpCopy.installed', 'Installed')}
@@ -331,72 +353,5 @@ function AgentCapabilitySetupControls(props: {
         className="mt-4"
       />
     </>
-  )
-}
-
-function AgentCapabilitySetupChecklist(props: {
-  value: OnboardingFeatureSetupSelection
-  onChange: (value: OnboardingFeatureSetupSelection) => void
-  installStatus: Record<OnboardingFeatureSetupId, AgentCapabilityInstallStatus>
-  computerUseBlocked: boolean
-  browserUseBlocked: boolean
-}): React.JSX.Element {
-  const t = useTranslate()
-  return (
-    <section className="mt-6">
-      <div className="grid gap-3 md:grid-cols-3">
-        {AGENT_CAPABILITY_SETUP_ROWS.filter(
-          (row) =>
-            (!props.computerUseBlocked || row.id !== 'computerUse') &&
-            (!props.browserUseBlocked || row.id !== 'browserUse')
-        ).map((row) => {
-          const selected = props.value[row.id]
-          const installStatus = props.installStatus[row.id]
-          return (
-            <button
-              key={row.id}
-              type="button"
-              role="checkbox"
-              aria-checked={selected}
-              aria-label={capabilityToggleLabel(selected, row.title, t)}
-              className={cn(
-                'flex min-h-24 flex-col rounded-lg border px-4 py-3.5 text-left transition-colors',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                selected ? 'border-foreground/60 bg-accent' : 'border-border hover:bg-accent/60'
-              )}
-              onClick={() => props.onChange({ ...props.value, [row.id]: !selected })}
-            >
-              <span className="flex items-start justify-between gap-3">
-                <span className="grid size-7 place-items-center rounded-md bg-muted text-foreground">
-                  {row.icon}
-                </span>
-                <span className="flex items-center gap-2">
-                  <AgentCapabilityStatusPill status={installStatus} />
-                  {/* Why: an empty circle on an installed card reads as "not done"; show it only when it means something. */}
-                  {selected || !installStatus.installed ? (
-                    <span
-                      aria-hidden
-                      className={cn(
-                        'flex size-5 items-center justify-center rounded-full border transition-colors',
-                        selected
-                          ? 'border-foreground bg-foreground text-background'
-                          : 'border-border'
-                      )}
-                    >
-                      {selected ? <Check className="size-3" strokeWidth={3} /> : null}
-                    </span>
-                  ) : null}
-                </span>
-              </span>
-              <span className="mt-3 text-sm font-medium text-foreground">{row.title}</span>
-              <span className="mt-1 text-xs leading-snug text-muted-foreground">
-                {row.description}
-              </span>
-              <AgentCapabilityStatusNote status={installStatus} />
-            </button>
-          )
-        })}
-      </div>
-    </section>
   )
 }
