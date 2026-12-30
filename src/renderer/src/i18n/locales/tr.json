@@ -1143,7 +1143,10 @@
     },
     "richMarkdown": {
       "tooLarge": "Dosya, {{limit}} zengin düzenleme sınırından daha büyük. Bunun yerine kaynak modu gösteriliyor.",
-      "openAnyway": "Yine de aç"
+      "openAnyway": "Yine de aç",
+      "tableCellCheckbox": {
+        "label": "Onay kutusunu değiştir"
+      }
     },
     "markdownPreview": {
       "tooLarge": "Dosya, {{limit}} önizleme sınırını aşıyor. Kaynağını görüntülemek için dosyayı açın.",
@@ -29273,7 +29276,12 @@
     "detachedCommitsDescription": "Push edilmemiş commit'leri bu yeni branch'te bulunuyor.",
     "detachedCommitsNotSavedTitle": "Çalışma alanı silindi ancak commit'leri kaydedilmedi",
     "detachedCommitsNotSavedDescription": "Orca, push edilmemiş commit'leri bir branch'te tutamadı. Şu komutla kurtarın: {{command}}",
-    "copyCommitId": "Commit kimliğini kopyala"
+    "copyCommitId": "Commit kimliğini kopyala",
+    "branchRestored": "Git, \"{{branch}}\" dalının ucunu geri yükledi",
+    "branchReflogWarning": "Önceki reflog girişleri kaybolmuş olabilir.",
+    "branchMissing": "Yerel dal \"{{branch}}\" eksik",
+    "branchRecoveryUnconfirmed": "\"{{branch}}\" dalının kurtarıldığı doğrulanamadı",
+    "keepLastCommit": "Bilinen son commit'ini korumak için {{head}} konumunda yeni bir dal oluşturun."
   },
   "worktree": {
     "nestedRemoval": {
@@ -37232,7 +37240,8 @@
     "workspacePortStopFailed": "Süreç durdurulamadı.",
     "workspacePortHostMismatch": "Bu bağlantı noktası, çalışma alanının çalıştığı ana makineden farklı bir ana makinede bulundu. Önce yeniden tarayın.",
     "workspacePortSshStopUnsupported": "SSH ana makinesindeki süreçleri durdurma henüz desteklenmiyor.",
-    "workspacePortNotOnServer": "Bu çalışma alanı bu sunucuda çalışmıyor."
+    "workspacePortNotOnServer": "Bu çalışma alanı bu sunucuda çalışmıyor.",
+    "gitLabJobTraceHeadOmitted": "[Önceki günlük çıktısı atlandı: bu iş günlüğü tamamen yüklenemeyecek kadar büyük.]"
   },
   "ports": {
     "relayedForwards": {

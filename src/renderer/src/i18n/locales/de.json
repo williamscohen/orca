@@ -1143,7 +1143,15 @@
     },
     "richMarkdown": {
       "tooLarge": "Die Datei überschreitet die Grenze von {{limit}} für die visuelle Bearbeitung. Stattdessen wird der Quelltextmodus angezeigt.",
-      "openAnyway": "Trotzdem öffnen"
+      "openAnyway": "Trotzdem öffnen",
+      "toolbar": {
+        "insert": "Einfügen",
+        "codeBlock": "Codeblock",
+        "math": "Formel"
+      },
+      "tableCellCheckbox": {
+        "label": "Kontrollkästchen umschalten"
+      }
     },
     "markdownPreview": {
       "tooLarge": "Die Datei überschreitet die Vorschaugrenze von {{limit}}. Die Datei öffnen, um ihren Quelltext anzuzeigen.",
@@ -1210,6 +1218,11 @@
         "stoppedBySignal": "Gestoppt durch {{signal}}.",
         "timedOut": "Zeitüberschreitung."
       }
+    },
+    "panelHeader": {
+      "copyAsMarkdownCopied": "Markdown kopiert",
+      "copyAsMarkdownFailed": "Markdown konnte nicht kopiert werden.",
+      "copyAsMarkdown": "Als Markdown kopieren"
     }
   },
   "githubChecks": {
@@ -12270,7 +12283,8 @@
             "removeFailed": "Laufzeitumgebung konnte nicht entfernt werden.",
             "switchBlocked": "Serverwechsel nicht möglich. Behebe das Problem und versuche es erneut.",
             "switchFailed": "Serverwechsel fehlgeschlagen."
-          }
+          },
+          "removeForgottenWebDefault": "Wenn du diesen Server entfernst, wird er auch nicht mehr als Standard für neue Projekte verwendet."
         },
         "RuntimePairingGeneratedUrlRows": {
           "0495f68959": "{{value0}} kopieren"
@@ -37237,7 +37251,8 @@
     "workspacePortStopFailed": "Der Prozess konnte nicht gestoppt werden.",
     "workspacePortHostMismatch": "Dieser Port wurde auf einem anderen Host gefunden als dem, auf dem der Arbeitsbereich läuft. Scanne zuerst erneut.",
     "workspacePortSshStopUnsupported": "Das Stoppen von Prozessen auf einem SSH-Host wird noch nicht unterstützt.",
-    "workspacePortNotOnServer": "Dieser Arbeitsbereich läuft nicht auf diesem Server."
+    "workspacePortNotOnServer": "Dieser Arbeitsbereich läuft nicht auf diesem Server.",
+    "gitLabJobTraceHeadOmitted": "[Frühere Protokollausgabe ausgelassen: dieses Job-Protokoll ist zu groß, um vollständig geladen zu werden.]"
   },
   "ports": {
     "relayedForwards": {

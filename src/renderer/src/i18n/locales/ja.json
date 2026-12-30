@@ -27600,6 +27600,9 @@
         "insert": "挿入",
         "codeBlock": "コードブロック",
         "math": "数式"
+      },
+      "tableCellCheckbox": {
+        "label": "チェックボックスを切り替え"
       }
     },
     "fileLoad": {
@@ -37218,7 +37221,8 @@
     "workspacePortStopFailed": "プロセスを停止できませんでした。",
     "workspacePortHostMismatch": "このポートは、ワークスペースが実行されているホストとは別のホストで見つかりました。先に再スキャンしてください。",
     "workspacePortSshStopUnsupported": "SSH ホスト上のプロセス停止はまだサポートされていません。",
-    "workspacePortNotOnServer": "このワークスペースはこのサーバーでは実行されていません。"
+    "workspacePortNotOnServer": "このワークスペースはこのサーバーでは実行されていません。",
+    "gitLabJobTraceHeadOmitted": "[以前のログ出力は省略されました: このジョブのログが大きすぎて全体を読み込めません。]"
   },
   "ports": {
     "relayedForwards": {

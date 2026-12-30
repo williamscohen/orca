@@ -500,7 +500,15 @@
     },
     "richMarkdown": {
       "tooLarge": "O arquivo é maior que o limite de {{limit}} para edição avançada. Exibindo o modo de código-fonte.",
-      "openAnyway": "Abrir assim mesmo"
+      "openAnyway": "Abrir assim mesmo",
+      "toolbar": {
+        "insert": "Inserir",
+        "codeBlock": "Bloco de código",
+        "math": "Matemática"
+      },
+      "tableCellCheckbox": {
+        "label": "Alternar caixa de seleção"
+      }
     },
     "fileLoad": {
       "hostUnresolved": "O host não encontrou o espaço de trabalho deste arquivo. Ele pode ter sido removido, ou o host ainda não sabe da sua existência. Tente novamente ou feche esta aba na barra de abas.",
@@ -567,6 +575,11 @@
         "stoppedBySignal": "Interrompido por {{signal}}.",
         "timedOut": "Tempo esgotado."
       }
+    },
+    "panelHeader": {
+      "copyAsMarkdownCopied": "Markdown copiado",
+      "copyAsMarkdownFailed": "Não foi possível copiar Markdown.",
+      "copyAsMarkdown": "Copiar como Markdown"
     }
   },
   "notifications": {
@@ -8453,7 +8466,8 @@
             "removeFailed": "Falha ao remover o ambiente de runtime.",
             "switchBlocked": "Não foi possível alternar de servidor. Corrija o problema e tente novamente.",
             "switchFailed": "Falha ao alternar de servidor."
-          }
+          },
+          "removeForgottenWebDefault": "Remover este servidor também o deixa de ser o padrão para novos projetos."
         },
         "mobile": {
           "emulator": {
@@ -29815,7 +29829,12 @@
     "detachedCommitsDescription": "Os commits sem push estão nesta nova branch.",
     "detachedCommitsNotSavedTitle": "Espaço de trabalho excluído, mas seus commits não foram salvos",
     "detachedCommitsNotSavedDescription": "O Orca não conseguiu manter os commits sem push em uma branch. Recupere-os com: {{command}}",
-    "copyCommitId": "Copiar ID do commit"
+    "copyCommitId": "Copiar ID do commit",
+    "branchRestored": "O Git restaurou a ponta de \"{{branch}}\"",
+    "branchReflogWarning": "Entradas anteriores do reflog podem ter sido perdidas.",
+    "branchMissing": "A branch local \"{{branch}}\" está ausente",
+    "branchRecoveryUnconfirmed": "Não foi possível confirmar a recuperação de \"{{branch}}\"",
+    "keepLastCommit": "Para manter o último commit conhecido, crie uma nova branch em {{head}}."
   },
   "worktree": {
     "nestedRemoval": {
@@ -37905,7 +37924,8 @@
     "workspacePortStopFailed": "Falha ao parar o processo.",
     "workspacePortHostMismatch": "Esta porta foi encontrada em um host diferente daquele em que o espaço de trabalho é executado. Escaneie novamente primeiro.",
     "workspacePortSshStopUnsupported": "Ainda não há suporte para parar processos em um host SSH.",
-    "workspacePortNotOnServer": "Este espaço de trabalho não é executado neste servidor."
+    "workspacePortNotOnServer": "Este espaço de trabalho não é executado neste servidor.",
+    "gitLabJobTraceHeadOmitted": "[Saída de log anterior omitida: o log desta tarefa é grande demais para ser carregado por completo.]"
   },
   "ports": {
     "relayedForwards": {

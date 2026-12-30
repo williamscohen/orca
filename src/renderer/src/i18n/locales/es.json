@@ -11243,7 +11243,8 @@
             "removeFailed": "Error al eliminar el entorno de ejecución.",
             "switchBlocked": "No se pudo cambiar de servidor. Resuelve el problema e inténtalo de nuevo.",
             "switchFailed": "Error al cambiar de servidor."
-          }
+          },
+          "removeForgottenWebDefault": "Al quitar este servidor, también dejará de ser el predeterminado para proyectos nuevos."
         },
         "RuntimePairingGeneratedUrlRows": {
           "0495f68959": "Copiar {{value0}}"
@@ -27987,7 +27988,15 @@
     },
     "richMarkdown": {
       "tooLarge": "El archivo supera el límite de edición enriquecida de {{limit}}. Se muestra el modo de código fuente.",
-      "openAnyway": "Abrir de todos modos"
+      "openAnyway": "Abrir de todos modos",
+      "toolbar": {
+        "insert": "Insertar",
+        "codeBlock": "Bloque de código",
+        "math": "Matemáticas"
+      },
+      "tableCellCheckbox": {
+        "label": "Alternar casilla de verificación"
+      }
     },
     "fileLoad": {
       "hostUnresolved": "El host no pudo encontrar el espacio de trabajo de este archivo. Puede que se haya eliminado o que el host aún no lo conozca. Reintenta o cierra esta pestaña desde la barra de pestañas.",
@@ -28043,6 +28052,11 @@
         "stoppedBySignal": "Detenido por {{signal}}.",
         "timedOut": "Tiempo de espera agotado."
       }
+    },
+    "panelHeader": {
+      "copyAsMarkdownCopied": "Markdown copiado",
+      "copyAsMarkdownFailed": "No se pudo copiar Markdown.",
+      "copyAsMarkdown": "Copiar como Markdown"
     }
   },
   "accounts": {
@@ -37902,7 +37916,8 @@
     "workspacePortStopFailed": "No se pudo detener el proceso.",
     "workspacePortHostMismatch": "Este puerto se encontró en un host distinto al que ejecuta el espacio de trabajo. Vuelve a analizar primero.",
     "workspacePortSshStopUnsupported": "Todavía no se admite detener procesos en un host SSH.",
-    "workspacePortNotOnServer": "Este espacio de trabajo no se ejecuta en este servidor."
+    "workspacePortNotOnServer": "Este espacio de trabajo no se ejecuta en este servidor.",
+    "gitLabJobTraceHeadOmitted": "[Salida de registro anterior omitida: el registro de este trabajo es demasiado grande para cargarse por completo.]"
   },
   "ports": {
     "relayedForwards": {

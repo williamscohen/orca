@@ -1147,6 +1147,9 @@
         "insert": "插入",
         "codeBlock": "程式碼區塊",
         "math": "數學"
+      },
+      "tableCellCheckbox": {
+        "label": "切換核取方塊"
       }
     },
     "markdownPreview": {

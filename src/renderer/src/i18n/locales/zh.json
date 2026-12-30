@@ -27618,6 +27618,9 @@
         "insert": "插入",
         "codeBlock": "代码块",
         "math": "数学公式"
+      },
+      "tableCellCheckbox": {
+        "label": "切换复选框"
       }
     },
     "fileLoad": {
@@ -37245,7 +37248,8 @@
     "workspacePortStopFailed": "停止进程失败。",
     "workspacePortHostMismatch": "此端口出现在与工作区运行主机不同的主机上。请先重新扫描。",
     "workspacePortSshStopUnsupported": "尚不支持在 SSH 主机上停止进程。",
-    "workspacePortNotOnServer": "此工作区未在此服务器上运行。"
+    "workspacePortNotOnServer": "此工作区未在此服务器上运行。",
+    "gitLabJobTraceHeadOmitted": "[已省略先前的日志输出：此作业日志过大，无法完整加载。]"
   },
   "ports": {
     "relayedForwards": {
