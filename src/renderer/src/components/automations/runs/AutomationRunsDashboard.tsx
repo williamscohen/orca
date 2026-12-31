@@ -151,6 +151,7 @@ export function AutomationRunsDashboard({
                       onCheckedChange={() =>
                         onFilterChange((current) => ({ ...current, hostKeys: [] }))
                       }
+                      onSelect={(event) => event.preventDefault()}
                     >
                       {t('auto.components.automations.hostPicker.allHosts', 'All hosts')}
                     </DropdownMenuCheckboxItem>
