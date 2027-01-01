@@ -8,7 +8,7 @@ import {
 } from '#shared/terminal/quick-commands/terminal-quick-commands'
 import { TERMINAL_QUICK_COMMANDS_RUNTIME_CAPABILITY } from '#shared/terminal/quick-commands/terminal-quick-command-capabilities'
 import { TUI_AGENT_DISPLAY_NAMES as MOBILE_TUI_AGENT_LABELS } from '#shared/agent-launch/catalog/tui-agent-display-names'
-import { sliceAtCodeUnitLimit } from '#shared/text/surrogate-safe-text-slice'
+import { sliceAtGraphemeCodeUnitLimit } from '#shared/text/surrogate-safe-text-slice'
 import { translate } from '../../i18n/mobile-i18n'
 
 // Reuse the pure desktop command logic; renderer-only labels and native truncation stay here.
@@ -89,5 +89,5 @@ export function getQuickCommandDisplayPreview(command: TerminalQuickCommand): st
     return preview
   }
   // Bound native row layout for long prompts while preserving full bodies for search, editing and launch.
-  return `${sliceAtCodeUnitLimit(preview, MAX_QUICK_COMMAND_DISPLAY_PREVIEW_LENGTH - 1)}…`
+  return `${sliceAtGraphemeCodeUnitLimit(preview, MAX_QUICK_COMMAND_DISPLAY_PREVIEW_LENGTH - 1)}…`
 }
